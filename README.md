@@ -1,7 +1,7 @@
 ## Project Screenshots
 
 <p align="center">
-  <img src="Screenshots/EMS_dashboard.png" width="48%" alt="EMS Dashboard">
+  <img src="Screenshots/EMS_Dashboard.png" width="48%" alt="EMS Dashboard">
   <img src="Screenshots/EMS_working.png" width="48%" alt="EMS Working">
 </p>
 
