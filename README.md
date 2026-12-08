@@ -1,21 +1,13 @@
 ## Project Screenshots
 
 <p align="center">
-  <img src="screenshots/EMS_dashboard.png" width="48%" alt="EMS Dashboard">
-  <img src="screenshots/EMS_working.png" width="48%" alt="EMS Working">
+  <img src="Screenshots/EMS_dashboard.png" width="48%" alt="EMS Dashboard">
+  <img src="Screenshots/EMS_working.png" width="48%" alt="EMS Working">
 </p>
 
 # Employee Task and Project Management System
 
 A backend-driven Employee Task and Project Management System built using **Python and FastAPI**. The application provides REST APIs to manage projects and tasks, with database integration, input validation, and an interactive web interface.
-
-## Project Screenshots
-
-### EMS Dashboard
-![EMS Dashboard](screenshots/EMS_dashboard.png)
-
-### Application Working
-![EMS Working](screenshots/EMS_working.png)
 
 ## Features
 
