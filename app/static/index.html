@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMS | Management Dashboard</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f4f6fb;color:#20243a}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#171b35;color:white;padding:28px 18px;flex-shrink:0}
+.brand{font-size:21px;font-weight:800;margin:5px 10px 42px}
+.brand span{color:#8d83ff}
+.nav-label{font-size:11px;color:#858ba9;letter-spacing:1.5px;margin:25px 12px 12px}
+.nav button{width:100%;border:0;background:transparent;color:#b9bfd8;padding:14px 13px;text-align:left;border-radius:10px;font-size:14px;cursor:pointer;margin:3px 0}
+.nav button.active,.nav button:hover{background:#34395d;color:white}
+.sidebar-bottom{margin-top:55px;padding:15px 12px;color:#9ca3c5;font-size:12px;line-height:1.7}
+.main{flex:1;padding:34px 4%;min-width:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:15px}
+.eyebrow{font-size:12px;color:#858ba5;margin-bottom:7px}
+h1{font-size:27px;letter-spacing:-.7px}
+.subtitle{font-size:13px;color:#858ba5;margin-top:7px}
+.api-status{background:#e5f8ee;color:#16834d;padding:9px 13px;border-radius:20px;font-size:12px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:28px}
+.stat,.panel,.item{background:white;border:1px solid #e9ebf3;border-radius:15px;box-shadow:0 5px 20px #20243a08}
+.stat{padding:21px}
+.stat small{color:#858ba5;font-size:12px}
+.stat strong{display:block;font-size:29px;margin-top:12px}
+.stat-icon{float:right;width:37px;height:37px;border-radius:11px;background:#efedff;color:#6d5dfc;display:grid;place-items:center;font-size:18px}
+.content{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,1fr);gap:20px;align-items:start}
+.panel{padding:22px;margin-bottom:20px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:10px}
+h2{font-size:16px}
+.muted{font-size:12px;color:#9298ad;margin-top:5px}
+.primary{border:0;border-radius:9px;background:#6558e8;color:white;padding:11px 15px;font-weight:650;cursor:pointer}
+.primary:hover{background:#5144d0}
+input,textarea,select{width:100%;border:1px solid #e2e5ef;border-radius:9px;padding:12px;font:inherit;font-size:13px;outline:none;background:#fff;color:#242840}
+input:focus,textarea:focus,select:focus{border-color:#8175f2}
+textarea{resize:vertical;min-height:75px}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12px;font-weight:650;margin-bottom:7px;color:#5e647b}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{padding:17px;margin-bottom:12px;box-shadow:none}
+.item-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.item h3{font-size:14px;margin-bottom:7px}
+.item p{font-size:12px;color:#858ba5;line-height:1.6}
+.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:13px}
+.pill{font-size:10px;font-weight:700;padding:5px 9px;border-radius:20px;background:#f0efff;color:#6658dc}
+.pill.done{background:#e4f7ed;color:#18834e}
+.pill.progress{background:#fff3dc;color:#a66b13}
+.actions{display:flex;gap:7px;margin-top:13px}
+.action{border:1px solid #e6e8f0;background:white;border-radius:7px;padding:7px 10px;font-size:11px;cursor:pointer;color:#555b70}
+.action:hover{background:#f3f2ff}
+.action.danger{color:#d44b59}
+.empty{text-align:center;padding:35px 10px;color:#9399ad;font-size:13px}
+.hidden{display:none}
+.toast{position:fixed;bottom:22px;right:22px;background:#20243a;color:white;padding:13px 18px;border-radius:10px;font-size:13px;display:none;z-index:5}
+@media(max-width:850px){.content{grid-template-columns:1fr}.sidebar{width:190px}.main{padding:25px 20px}}
+@media(max-width:600px){.layout{display:block}.sidebar{width:100%;padding:15px}.brand{margin:5px 8px 15px}.nav{display:flex;gap:7px}.nav-label,.sidebar-bottom{display:none}.nav button{width:auto;padding:10px}.main{padding:22px 15px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:22px}.stat small{font-size:10px}.topbar{align-items:flex-start}.api-status{font-size:10px}.form-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand">EMS<span>.</span></div>
+  <div class="nav-label">WORKSPACE</div>
+  <div class="nav">
+    <button class="active" id="nav-dashboard" onclick="showPage('dashboard')">▦ &nbsp; Dashboard</button>
+    <button id="nav-tasks" onclick="showPage('tasks')">✓ &nbsp; Tasks</button>
+    <button id="nav-projects" onclick="showPage('projects')">▣ &nbsp; Projects</button>
+  </div>
+  <div class="sidebar-bottom">Employee Management System<br>Version 1.0.0</div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">EMPLOYEE MANAGEMENT SYSTEM</div>
+      <h1 id="page-title">Dashboard Overview</h1>
+      <p class="subtitle" id="page-subtitle">Manage your tasks and projects in one place.</p>
+    </div>
+    <div class="api-status">● API Connected</div>
+  </header>
+
+  <section class="stats">
+    <div class="stat"><span class="stat-icon">✓</span><small>Total Tasks</small><strong id="task-count">0</strong></div>
+    <div class="stat"><span class="stat-icon">▣</span><small>Total Projects</small><strong id="project-count">0</strong></div>
+    <div class="stat"><span class="stat-icon">◷</span><small>Completed Tasks</small><strong id="completed-count">0</strong></div>
+  </section>
+
+  <section class="content">
+    <div>
+      <div class="panel" id="task-panel">
+        <div class="panel-head"><div><h2>Task Management</h2><p class="muted">Create and manage employee tasks</p></div></div>
+        <form id="task-form">
+          <div class="field"><label>Task Title</label><input name="title" placeholder="e.g. Complete monthly report" required maxlength="200"></div>
+          <div class="field"><label>Description</label><textarea name="description" placeholder="Describe the task..." required></textarea></div>
+          <div class="form-grid">
+            <div class="field"><label>Assigned Employee</label><input name="assigned_employee" placeholder="Employee name" required></div>
+            <div class="field"><label>Status</label><select name="status"><option>Pending</option><option>In Progress</option><option>Completed</option></select></div>
+          </div>
+          <button class="primary" type="submit">+ Create Task</button>
+        </form>
+      </div>
+
+      <div class="panel" id="project-panel">
+        <div class="panel-head"><div><h2>Project Management</h2><p class="muted">Create and manage company projects</p></div></div>
+        <form id="project-form">
+          <div class="field"><label>Project Name</label><input name="name" placeholder="e.g. Website Development" required maxlength="200"></div>
+          <div class="field"><label>Description</label><textarea name="description" placeholder="Describe the project..." required></textarea></div>
+          <div class="field"><label>Status</label><select name="status"><option>Active</option><option>Completed</option><option>On Hold</option></select></div>
+          <button class="primary" type="submit">+ Create Project</button>
+        </form>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel">
+        <div class="panel-head"><div><h2 id="list-title">Recent Tasks</h2><p class="muted">Your latest records</p></div></div>
+        <div id="task-list"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div><h2>Projects</h2><p class="muted">Project overview</p></div></div>
+        <div id="project-list"></div>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const API = "";
+let tasks = [], projects = [];
+const $ = id => document.getElementById(id);
+function safe(s){return String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function notify(msg){const t=$("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",2600);}
+async function request(url,options={}) {
+  const r=await fetch(API+url,{...options,headers:{"Content-Type":"application/json",...(options.headers||{})}});
+  if(!r.ok){let msg="Something went wrong";try{msg=(await r.json()).detail||msg}catch{}throw new Error(msg);}
+  if(r.status===204)return null;
+  return r.json();
+}
+function statusClass(s){return String(s).toLowerCase().includes("complete")?"done":String(s).toLowerCase().includes("progress")?"progress":"";}
+function render(){
+  $("task-count").textContent=tasks.length;
+  $("project-count").textContent=projects.length;
+  $("completed-count").textContent=tasks.filter(t=>String(t.status).toLowerCase()==="completed").length;
+  $("task-list").innerHTML=tasks.length?tasks.slice(-5).reverse().map(t=>`
+    <div class="item"><div class="item-top"><div><h3>${safe(t.title)}</h3><p>${safe(t.description)}</p></div><span class="pill ${statusClass(t.status)}">${safe(t.status)}</span></div>
+    <div class="meta"><span class="muted">Assigned: ${safe(t.assigned_employee)}</span></div>
+    <div class="actions"><button class="action" onclick="editTask(${t.id})">Edit</button><button class="action" onclick="completeTask(${t.id})">Mark completed</button><button class="action danger" onclick="deleteTask(${t.id})">Delete</button></div></div>`).join(""):'<div class="empty">No tasks yet. Create your first task.</div>';
+  $("project-list").innerHTML=projects.length?projects.slice(-5).reverse().map(p=>`
+    <div class="item"><div class="item-top"><div><h3>${safe(p.name)}</h3><p>${safe(p.description)}</p></div><span class="pill ${statusClass(p.status)}">${safe(p.status)}</span></div>
+    <div class="actions"><button class="action" onclick="editProject(${p.id})">Edit</button><button class="action danger" onclick="deleteProject(${p.id})">Delete</button></div></div>`).join(""):'<div class="empty">No projects yet. Create your first project.</div>';
+}
+async function load(){
+  try{[tasks,projects]=await Promise.all([request("/tasks/"),request("/projects/")]);render();}
+  catch(e){notify("API connection failed: "+e.message);}
+}
+$("task-form").addEventListener("submit",async e=>{
+  e.preventDefault();const data=Object.fromEntries(new FormData(e.target));
+  try{await request("/tasks/",{method:"POST",body:JSON.stringify(data)});e.target.reset();await load();notify("Task created successfully");}
+  catch(err){notify(err.message);}
+});
+$("project-form").addEventListener("submit",async e=>{
+  e.preventDefault();const data=Object.fromEntries(new FormData(e.target));
+  try{await request("/projects/",{method:"POST",body:JSON.stringify(data)});e.target.reset();await load();notify("Project created successfully");}
+  catch(err){notify(err.message);}
+});
+async function deleteTask(id){if(!confirm("Delete this task?"))return;try{await request("/tasks/"+id,{method:"DELETE"});await load();notify("Task deleted");}catch(e){notify(e.message);}}
+async function deleteProject(id){if(!confirm("Delete this project?"))return;try{await request("/projects/"+id,{method:"DELETE"});await load();notify("Project deleted");}catch(e){notify(e.message);}}
+async function completeTask(id){try{await request("/tasks/"+id,{method:"PATCH",body:JSON.stringify({status:"Completed"})});await load();notify("Task marked completed");}catch(e){notify(e.message);}}
+async function editTask(id){
+  const t=tasks.find(x=>x.id===id);if(!t)return;
+  const title=prompt("Task title:",t.title);if(title===null)return;
+  const description=prompt("Description:",t.description||"");if(description===null)return;
+  const employee=prompt("Assigned employee:",t.assigned_employee||"");if(employee===null)return;
+  const status=prompt("Status (Pending / In Progress / Completed):",t.status);if(status===null)return;
+  try{await request("/tasks/"+id,{method:"PATCH",body:JSON.stringify({title,description,assigned_employee:employee,status})});await load();notify("Task updated");}catch(e){notify(e.message);}
+}
+async function editProject(id){
+  const p=projects.find(x=>x.id===id);if(!p)return;
+  const name=prompt("Project name:",p.name);if(name===null)return;
+  const description=prompt("Description:",p.description||"");if(description===null)return;
+  const status=prompt("Status (Active / Completed / On Hold):",p.status);if(status===null)return;
+  try{await request("/projects/"+id,{method:"PATCH",body:JSON.stringify({name,description,status})});await load();notify("Project updated");}catch(e){notify(e.message);}
+}
+function showPage(page){
+  ["dashboard","tasks","projects"].forEach(p=>$("nav-"+p).classList.toggle("active",p===page));
+  $("page-title").textContent=page==="dashboard"?"Dashboard Overview":page==="tasks"?"Task Management":"Project Management";
+  $("page-subtitle").textContent=page==="dashboard"?"Manage your tasks and projects in one place.":page==="tasks"?"Create, update and track employee tasks.":"Organize and track your projects.";
+  $("task-panel").classList.toggle("hidden",page==="projects");
+  $("project-panel").classList.toggle("hidden",page==="tasks");
+  $("list-title").textContent=page==="projects"?"Project Records":page==="tasks"?"Task Records":"Recent Tasks";
+}
+load();
+</script>
+</body>
+</html>
